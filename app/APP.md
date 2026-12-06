@@ -45,3 +45,5 @@ Gebaut mit **Capacitor 8** (Android-Ziel-API 36, iOS mit Swift Package Manager, 
 - Erzeugt mit `store/tools/compose_gc.py` aus den Rohaufnahmen in `store/de|en/iphone63/`
 - Hochladen bei Apple über den Workflow `store-shots.yml` im Repo `pflanzenstube` (app=6835584559)
 - `codemagic.yaml`: VERSION_NAME 1.1.1 (am Spiel selbst nichts geändert)
+- iOS 1.1.1 (Build 4, Codemagic-Lauf 3) am 6.12.2026 mit 6 neuen iPhone-Bildern je Sprache (Set APP_IPHONE_61) bei Apple eingereicht. Ein iPad-Set gibt es im Eintrag nicht.
+- Google Play: Bilder noch die alten (App im geschlossenen Test). Neue liegen als `play-de-*.jpg` / `play-en-*.jpg` bereit.
