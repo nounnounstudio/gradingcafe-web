@@ -39,3 +39,9 @@ Gebaut mit **Capacitor 8** (Android-Ziel-API 36, iOS mit Swift Package Manager, 
 - Google Play: Release 7 (1.1.0) im geschlossenen Test Alpha eingereicht
 - iOS 1.1.0 (Build 3) bei Apple eingereicht
 - Workflow `.github/workflows/aab-transfer.yml` holt bei Bedarf ein Codemagic-App-Bundle über einen öffentlichen Link (nur für den Upload-Weg genutzt)
+
+## Version 1.1.1 – neue Store-Bilder (6.12.2026)
+- Neue Werbe-Screenshots mit Überschrift und Handyrahmen: `store/screenshots-2026-12/` (iphone 1206×2622, ipad 2064×2752, play 1080×1920; de und en, je 6)
+- Erzeugt mit `store/tools/compose_gc.py` aus den Rohaufnahmen in `store/de|en/iphone63/`
+- Hochladen bei Apple über den Workflow `store-shots.yml` im Repo `pflanzenstube` (app=6835584559)
+- `codemagic.yaml`: VERSION_NAME 1.1.1 (am Spiel selbst nichts geändert)
