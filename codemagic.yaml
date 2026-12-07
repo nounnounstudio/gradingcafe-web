@@ -44,6 +44,17 @@ workflows:
         script: cd app && npm ci
       - name: Spiel in die App kopieren
         script: cd app && npm run www && npx cap sync ios
+      - name: Unity Ads SDK laden und einbinden
+        script: |
+          set -e
+          UNITY_VER=4.22.0
+          UNITY_SHA=2fa07953b2a35a041b80b581174425f06fb3cd91af8d1f50117717bf652e40ad
+          rm -rf /tmp/gc-unityads && mkdir -p /tmp/gc-unityads
+          curl -fsSL -o /tmp/gc-unityads/UnityAds.zip "https://github.com/Unity-Technologies/unity-ads-ios/releases/download/$UNITY_VER/UnityAds.zip"
+          echo "$UNITY_SHA  /tmp/gc-unityads/UnityAds.zip" | shasum -a 256 -c -
+          unzip -q -o /tmp/gc-unityads/UnityAds.zip -d /tmp/gc-unityads
+          rm -rf app/ios/App/UnityAds.xcframework && cp -R /tmp/gc-unityads/UnityAds.xcframework app/ios/App/
+          ruby app/tools/add-unity-ads.rb
       - name: Signatur einrichten
         script: xcode-project use-profiles
       - name: Versionsnummer

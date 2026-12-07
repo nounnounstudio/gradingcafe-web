@@ -47,3 +47,10 @@ Gebaut mit **Capacitor 8** (Android-Ziel-API 36, iOS mit Swift Package Manager, 
 - `codemagic.yaml`: VERSION_NAME 1.1.1 (am Spiel selbst nichts geändert)
 - iOS 1.1.1 (Build 4, Codemagic-Lauf 3) am 6.12.2026 mit 6 neuen iPhone-Bildern je Sprache (Set APP_IPHONE_61) bei Apple eingereicht. Ein iPad-Set gibt es im Eintrag nicht.
 - Google Play: Bilder noch die alten (App im geschlossenen Test). Neue liegen als `play-de-*.jpg` / `play-en-*.jpg` bereit.
+
+## Unity Ads auf dem iPhone (7.12.2026, Version 1.1.1 Build 5)
+- Unity springt beim Belohnungsvideo (Gratis-Kaffee) ein, wenn AdMob kein Video hat. Konto: jasonwuehrpayment, Organisation 9072485219295, Projekt „Grading Cafe“. Game ID iOS `800459044`, Platz `BP_Rewarded_iOS` (`BP_Interstitial_iOS` ist angelegt, wird nicht benutzt).
+- IDs stehen in `spiel/index.html` (`GC_UNITY`, direkt unter `GC_ADMOB`).
+- iOS: Swift-Plugin `KKUnityAdsPlugin` und `NounViewController` am Ende von `app/ios/App/App/AppDelegate.swift`; `Main.storyboard` startet mit `NounViewController`; `Info.plist` hat Unitys SKAdNetwork-ID. Das Unity-SDK (4.22.0, feste Prüfsumme) lädt Codemagic bei jedem iOS-Bau und hängt es mit `app/tools/add-unity-ads.rb` ins Xcode-Projekt (Schritt „Unity Ads SDK laden und einbinden“ in `codemagic.yaml`).
+- Android hat noch kein Unity.
+- Die wartende Version 1.1.1 (Build 4, nur neue Bilder) wird durch Build 5 mit Unity ersetzt.
