@@ -54,3 +54,4 @@ Gebaut mit **Capacitor 8** (Android-Ziel-API 36, iOS mit Swift Package Manager, 
 - iOS: Swift-Plugin `KKUnityAdsPlugin` und `NounViewController` am Ende von `app/ios/App/App/AppDelegate.swift`; `Main.storyboard` startet mit `NounViewController`; `Info.plist` hat Unitys SKAdNetwork-ID. Das Unity-SDK (4.22.0, feste Prüfsumme) lädt Codemagic bei jedem iOS-Bau und hängt es mit `app/tools/add-unity-ads.rb` ins Xcode-Projekt (Schritt „Unity Ads SDK laden und einbinden“ in `codemagic.yaml`).
 - Android hat noch kein Unity.
 - Die wartende Version 1.1.1 (Build 4, nur neue Bilder) wird durch Build 5 mit Unity ersetzt.
+- 7.12.2026: iOS 1.1.1 Build 5 (mit Unity) an die Version gehängt und neu eingereicht; Build 4 wurde dafür zurückgezogen. Datenschutz auf gradingcafe.de (Abschnitt 7a) beschreibt jetzt die freiwilligen Werbevideos. Offen: Apples App-Datenschutzangaben um Unity ergänzen.
