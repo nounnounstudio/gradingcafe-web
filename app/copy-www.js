@@ -14,5 +14,8 @@ html = html.replace('</body>', `<script>
 })();
 </script>
 </body>`);
+// Bewertung im Store (einmalig), nur in der App: eigene Datei bewertung.js
+fs.copyFileSync(path.join(__dirname, 'bewertung.js'), path.join(dst, 'bewertung.js'));
+html = html.replace('</head>', '<script src="bewertung.js"></script>\n</head>');
 fs.writeFileSync(path.join(dst, 'index.html'), html);
 console.log('www bereit:', dst);
