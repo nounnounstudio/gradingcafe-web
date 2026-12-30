@@ -1,6 +1,6 @@
 // Offline-Speicher für das Grading-Café-Spiel. Bei jedem Update CACHE-Version erhöhen.
-const CACHE = 'gc-spiel-v28';
-const FILES = ['./', './index.html', './three.min.js', './zurueck.js', './manifest.webmanifest',
+const CACHE = 'gc-spiel-v29';
+const FILES = ['./', './index.html', './three.min.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './fonts/fraunces-latin-600-normal.woff2', './fonts/fraunces-latin-800-normal.woff2',
   './fonts/inter-latin-400-normal.woff2', './fonts/inter-latin-500-normal.woff2',
