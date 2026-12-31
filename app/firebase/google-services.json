@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "231288418595",
+    "project_id": "noun-studio-spiele",
+    "storage_bucket": "noun-studio-spiele.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:231288418595:android:727d70a8f5003f35195c96",
+        "android_client_info": {
+          "package_name": "de.gradingcafe.spiel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0NX0Lb5DYp7HfxvLRFUWNH4uIaNNhsZw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

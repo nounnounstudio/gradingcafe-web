@@ -81,3 +81,47 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
+
+  # Liest nur den Stand bei Apple
+  ios-status:
+    name: Apple Stand ansehen
+    instance_type: linux_x2
+    max_build_duration: 10
+    integrations:
+      app_store_connect: Kratzbaum ASC
+    scripts:
+      - name: Stand
+        script: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install "pyjwt[crypto]" requests
+          set -a; . app/store/apple-store.env; set +a
+          /tmp/v/bin/python app/tools/asc_status.py "$APP_ID"
+
+  # Bereitet die neue Version in App Store Connect vor (Bilder, Texte, Build). Reicht NICHTS ein.
+  ios-store-entwurf:
+    name: Apple Store-Entwurf vorbereiten
+    instance_type: linux_x2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Kratzbaum ASC
+    scripts:
+      - name: Version, Bilder und Texte eintragen
+        script: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install "pyjwt[crypto]" requests
+          set -a; . app/store/apple-store.env; set +a
+          export EINREICHEN=0
+          /tmp/v/bin/python app/tools/asc_store.py "$APP_ID" "$VERSION" "$BUILD" "$BILDER"
+
+  # Reicht die vorbereitete Version bei Apple ein. NUR nach Jasons ausdrücklichem Ja starten.
+  ios-einreichen:
+    name: Apple Version einreichen
+    instance_type: linux_x2
+    max_build_duration: 30
+    integrations:
+      app_store_connect: Kratzbaum ASC
+    scripts:
+      - name: Einreichen
+        script: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install "pyjwt[crypto]" requests
+          set -a; . app/store/apple-store.env; set +a
+          export EINREICHEN=1
+          /tmp/v/bin/python app/tools/asc_einreichen.py "$APP_ID" "$VERSION" "$BUILD"
