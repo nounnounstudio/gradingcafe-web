@@ -17,6 +17,11 @@ workflows:
         script: cd app && npm ci
       - name: Spiel in die App kopieren
         script: cd app && npm run www && npx cap sync android
+      - name: Firebase-Datei prüfen und einlegen
+        script: |
+          set -e
+          grep -q '"package_name": "de.gradingcafe.spiel"' app/firebase/google-services.json
+          cp app/firebase/google-services.json app/android/app/google-services.json
       - name: App-Bundle bauen (signiert)
         script: |
           cd app/android
@@ -55,6 +60,12 @@ workflows:
           unzip -q -o /tmp/gc-unityads/UnityAds.zip -d /tmp/gc-unityads
           rm -rf app/ios/App/UnityAds.xcframework && cp -R /tmp/gc-unityads/UnityAds.xcframework app/ios/App/
           ruby app/tools/add-unity-ads.rb
+      - name: Firebase und Werbekennungen einbinden
+        script: |
+          set -e
+          grep -q 'de.gradingcafe.spiel' app/firebase/GoogleService-Info.plist
+          ruby app/tools/add-firebase.rb
+          cd app && python3 tools/skadnetwork.py
       - name: Signatur einrichten
         script: xcode-project use-profiles
       - name: Versionsnummer
