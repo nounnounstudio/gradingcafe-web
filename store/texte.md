@@ -31,7 +31,7 @@ DEIN LADEN, DEINE REGELN
 • Echte Kasse mit Tagesabschluss, Bargeld, Kartenzahlung und Mehrwertsteuer
 
 GUT ZU WISSEN
-• Kostenlos, ohne Werbung und ohne In-App-Käufe
+• Kostenlos und ohne In-App-Käufe, Werbung nur als freiwilliges Video
 • Funktioniert offline, dein Spielstand bleibt auf deinem Gerät
 • Auf Deutsch und Englisch
 
@@ -72,7 +72,7 @@ YOUR SHOP, YOUR RULES
 • A real till with end-of-day report, cash, card payments and VAT
 
 GOOD TO KNOW
-• Free, no ads and no in-app purchases
+• Free, no in-app purchases, ads only as optional videos
 • Works offline, your save stays on your device
 • In English and German
 

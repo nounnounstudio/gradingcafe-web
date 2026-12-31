@@ -1,0 +1,11 @@
+Purpose & audience: Grading Café is a free single-player simulation game (ages 4+) about running a small trading card café: serve coffee and cake, open booster packs, send cards to grading, display and sell graded cards, buy stock and decorate the shop. It offers relaxed management gameplay for fans of shop simulators and card collecting. All booster packs are bought with in-game money only; there are no in-app purchases.
+
+How to use: No login, account or setup needed. Launch the app, tap "New game" ("Neues Spiel" in German) and follow the short in-game tutorial. Serve guests at the counter, open boosters at the card workshop, send cards to grading and restock at the wholesaler. The language can be changed in the main menu under Settings.
+
+External services: Google AdMob (with the Google User Messaging Platform for consent) and Unity Ads, used only for optional rewarded videos. A video is shown only when the player taps the button for a free in-game coffee (main menu > Support, or at the coffee machine). There are no other ads. Google Analytics for Firebase is used for anonymous usage statistics. Analytics is off by default. The app asks once in the main menu after the first in-game day, and nothing is collected unless the player agrees. It can be changed at any time under Settings ("Anonymous game statistics"). No advertising ID is used for analytics. No accounts, no own servers, no AI services. Progress is stored only on the device, and the game works offline.
+
+Regional differences: The app works identically in all regions. The ad consent form appears where the law requires it (e.g. EU/UK). Not offered in mainland China.
+
+Third-party material: All cards, creatures, sets and artwork are original fictional content created by us; no licensed or protected third-party material.
+
+Screen recording: attached (recorded on a physical iPhone via TestFlight with an earlier version; the gameplay is the same).

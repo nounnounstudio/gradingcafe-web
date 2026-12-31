@@ -93,6 +93,11 @@ for lo in locs:
     wn = os.environ.get('WHATS_NEW_' + lang.upper())
     if wn:
         api('PATCH', f"/appStoreVersionLocalizations/{lo['id']}", json={'data': {'type': 'appStoreVersionLocalizations', 'id': lo['id'], 'attributes': {'whatsNew': wn}}})
+    # Veraltete Aussage zur Werbung in der Beschreibung berichtigen (nur diese Zeile)
+    d0 = lo['attributes'].get('description') or ''
+    d1 = d0.replace('• Kostenlos, ohne Werbung und ohne In-App-Käufe', '• Kostenlos und ohne In-App-Käufe, Werbung nur als freiwilliges Video').replace('• Free, no ads and no in-app purchases', '• Free, no in-app purchases, ads only as optional videos')
+    if d1 != d0:
+        api('PATCH', f"/appStoreVersionLocalizations/{lo['id']}", json={'data': {'type': 'appStoreVersionLocalizations', 'id': lo['id'], 'attributes': {'description': d1}}}); print(' Werbezeile berichtigt', loc)
     if _e.get('TEXTE'):
         api('PATCH', f"/appStoreVersionLocalizations/{lo['id']}", json={'data': {'type': 'appStoreVersionLocalizations', 'id': lo['id'], 'attributes': texte(lang)}}); print(' Texte eingetragen', loc)
     src = os.path.join(DIR, lang)
