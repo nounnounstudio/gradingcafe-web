@@ -66,4 +66,4 @@ Gebaut mit **Capacitor 8** (Android-Ziel-API 36, iOS mit Swift Package Manager, 
 - Apple: 1.2.0 Build 6 eingereicht, WAITING_FOR_REVIEW. Abläufe `ios-status`, `ios-store-entwurf`, `ios-einreichen` in `codemagic.yaml`, Angaben in `app/store/`.
 - Datenschutzangaben in beiden Stores geprüft: Analyse und Werbung waren schon angegeben, nichts geändert.
 - gradingcafe.de und Browserspiel: live seit 31.12.2026. `main` = Webseite live, deshalb Updates immer erst auf einem Zweig vorbereiten.
-- Werbezeile in der Beschreibung berichtigt (Apple). **Offen bei Google Play:** Beschreibung (de, en) sagt noch „ohne Werbung“. Das Dienstkonto darf den Store-Eintrag dieser App nicht ändern, also in der Play Console von Hand.
+- Werbezeile in der Beschreibung (de, en) bei Apple und Google berichtigt; bei Google am 31.12.2026 von Hand in der Play Console, zusammen mit 1.2.0 in Prüfung. Das Dienstkonto darf den Store-Eintrag dieser App nicht ändern.
