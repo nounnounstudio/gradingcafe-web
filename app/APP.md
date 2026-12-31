@@ -56,11 +56,14 @@ Gebaut mit **Capacitor 8** (Android-Ziel-API 36, iOS mit Swift Package Manager, 
 - Die wartende Version 1.1.1 (Build 4, nur neue Bilder) wird durch Build 5 mit Unity ersetzt.
 - 7.12.2026: iOS 1.1.1 Build 5 (mit Unity) an die Version gehängt und neu eingereicht; Build 4 wurde dafür zurückgezogen. Datenschutz auf gradingcafe.de (Abschnitt 7a) beschreibt jetzt die freiwilligen Werbevideos. Offen: Apples App-Datenschutzangaben um Unity ergänzen.
 
-## Version 1.2.0 – Korrekturen und freiwillige Statistik (31.12.2026, Zweig `update-120`, noch NICHT veröffentlicht)
+## Version 1.2.0 – Korrekturen und freiwillige Statistik (eingereicht 31.12.2026)
 - Enthält: Bewertungsanfrage, alle Korrekturen aus `qa-2026-12-30`, Menü im Querformat ohne Abschneiden, Tageskarte deckend.
 - Freiwillige Statistik (Firebase Analytics, Projekt `noun-studio-spiele` unter nounnounstudio@gmail.com): `GCSTAT` in `spiel/index.html`, Wahl in `gc_settings.stat` (1 ja, 2 nein). Frage im Hauptmenü ab Spieltag 2, Schalter in den Einstellungen, nur in der App. Ereignisse: `tag_fertig`, `erfolg`, `gratis_kaffee`. Ohne Werbe-ID (iOS: `packageTraits` in `capacitor.config.json`, Android: Metadaten im Manifest).
-- **Vor dem Bau nötig:** zwei Apps `de.gradingcafe.spiel` in Firebase anlegen und `google-services.json` + `GoogleService-Info.plist` nach `app/firebase/` legen (Codemagic bricht sonst ab).
 - iOS: volle SKAdNetwork-Liste (47) in der Info.plist, beim Bau frisch ergänzt (`app/tools/skadnetwork.py`).
-- **ACHTUNG:** `main` = gradingcafe.de live. Erst zusammenführen, wenn Jason zustimmt.
 - Test: `cd app && npm run www && python3 test/statistik_test.py de,en`
-- Danach: Datenschutzangaben bei Apple (Analyse, Unity) und Google prüfen.
+- Firebase-Apps angelegt: Android `1:231288418595:android:727d70a8f5003f35195c96`, iPhone `1:231288418595:ios:656189adcb63dd57195c96`. Dateien: `app/firebase/`.
+- Google Play: 1.2.0 (Versionscode 8) im geschlossenen Test (alpha) eingereicht, über Zweig `play-gradingcafe` im Repo Kratzbaum-Krawall.
+- Apple: 1.2.0 Build 6 eingereicht, WAITING_FOR_REVIEW. Abläufe `ios-status`, `ios-store-entwurf`, `ios-einreichen` in `codemagic.yaml`, Angaben in `app/store/`.
+- Datenschutzangaben in beiden Stores geprüft: Analyse und Werbung waren schon angegeben, nichts geändert.
+- gradingcafe.de und Browserspiel: live seit 31.12.2026. `main` = Webseite live, deshalb Updates immer erst auf einem Zweig vorbereiten.
+- Werbezeile in der Beschreibung berichtigt (Apple). **Offen bei Google Play:** Beschreibung (de, en) sagt noch „ohne Werbung“. Das Dienstkonto darf den Store-Eintrag dieser App nicht ändern, also in der Play Console von Hand.
