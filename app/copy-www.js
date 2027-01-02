@@ -5,6 +5,8 @@ fs.rmSync(dst, { recursive: true, force: true });
 fs.cpSync(src, dst, { recursive: true });
 let html = fs.readFileSync(path.join(dst, 'index.html'), 'utf8');
 html = html.replace(/<script>if \("serviceWorker"[^<]*<\/script>\n?/, '');
+// Besucherzähler gibt es nur auf der Webseite, nicht in der App
+html = html.replace(/<script defer src="\/zaehler\.js"[^>]*><\/script>/, '');
 // App-Brücke: Zurück-Taste von Android an den Browser-Verlauf geben, Statusleiste dunkel
 html = html.replace('</body>', `<script>
 (function(){ const C=window.Capacitor; if(!C||!C.Plugins) return; const P=C.Plugins;
